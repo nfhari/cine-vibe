@@ -1,0 +1,33 @@
+# Turns on GitHub auto-merge (squash) for every ready PR into main.
+# GitHub then merges it by itself once branch protection is satisfied:
+# all required checks green + the AI reviewer's approval.
+# Add the label "no-automerge" to a PR to keep it open for a human.
+name: Auto-merge
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, labeled, unlabeled]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enable:
+    if: >-
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          HOLD: ${{ contains(github.event.pull_request.labels.*.name, 'no-automerge') }}
+        run: |
+          if [ "$HOLD" = "true" ]; then
+            gh pr merge "$PR" --repo "$REPO" --disable-auto || true
+          else
+            gh pr merge "$PR" --repo "$REPO" --auto --squash --delete-branch
+          fi

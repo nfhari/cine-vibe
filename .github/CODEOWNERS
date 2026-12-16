@@ -1,0 +1,12 @@
+# Replace the placeholder handles with your team's GitHub usernames, then uncomment.
+# Owners are auto-requested as reviewers on PRs touching their area.
+# (Branch protection does NOT require code-owner approval, so the AI reviewer can still approve.)
+#
+# *                      @dev1-github @dev2-github
+# /frontend/             @ui-dev-github
+# /backend/              @dev1-github @dev2-github
+# /backend/app/db/       @db-specialist-github
+# /backend/alembic/      @db-specialist-github
+# /backend/tests/        @qa-github
+# /frontend/**/*.test.*  @qa-github
+# /.github/              @prakash-github

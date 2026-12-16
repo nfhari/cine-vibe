@@ -1,0 +1,25 @@
+# Render Blueprint for the FastAPI backend (free plan).
+# Database: Neon free Postgres (Render's free Postgres is deleted after 30 days).
+# Deploys automatically from main, but only after GitHub checks pass.
+services:
+  - type: web
+    name: ticketbooking-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: pip install -r requirements.txt
+    # Runs DB migrations if Alembic is set up, then starts the API.
+    startCommand: "if [ -f alembic.ini ]; then alembic upgrade head; fi && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DATABASE_URL      # Neon connection string, with ?sslmode=require
+        sync: false
+      - key: CORS_ORIGINS      # e.g. https://ticketbooking.vercel.app
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true

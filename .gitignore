@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+backend/.env
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+.vercel/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+backend/outbox/
+
+# Secrets: never commit real env files (examples are fine)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Misc
+*.log
+.review/
+coverage/

@@ -1,0 +1,36 @@
+# Emails a bug summary every morning at 08:00 IST (02:30 UTC).
+# Source: Azure DevOps Bugs in the TicketBookingApp project, plus GitHub issues
+# labelled "bug". Run it by hand from the Actions tab to test.
+name: Daily bug report
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and send the report
+        env:
+          AZDO_ORG: ${{ vars.AZDO_ORG }}
+          AZDO_PROJECT: ${{ vars.AZDO_PROJECT || 'TicketBookingApp' }}
+          AZDO_PAT: ${{ secrets.AZDO_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SMTP_HOST: ${{ vars.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          REPORT_TO: ${{ vars.REPORT_TO }}
+          REPORT_TZ: ${{ vars.REPORT_TZ || 'Asia/Kolkata' }}
+        run: python -I scripts/daily_bug_report.py

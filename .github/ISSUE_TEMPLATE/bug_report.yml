@@ -1,0 +1,26 @@
+name: 🐞 Bug report
+description: Something is broken in the ticket booking app
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: ["severity:critical", "severity:high", "severity:medium", "severity:low"]
+    validations: { required: true }
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Movies list, Theatres & showtimes, Seat selection & hold, Payment, QR ticket, Maps, Ratings, Search, Music & comedy shows, Other]
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce, placeholder: "1. Open ...\n2. Click ..." }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected vs actual }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: Device / browser, placeholder: "Pixel 8, Chrome 131" }
